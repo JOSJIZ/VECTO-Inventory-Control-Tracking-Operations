@@ -10,11 +10,14 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id('id_users');
+            $table->unsignedBigInteger('id_perusahaan')->index();
+            $table->unsignedBigInteger('id_role')->index();
+
             $table->string('nama');
             $table->string('username')->unique();
             $table->string('email')->unique();
             $table->string('password');
-            $table->enum('role', ['admin', 'keuangan', 'manajer', 'petugas', 'supir']);
+
             $table->rememberToken();
             $table->timestamps();
         });
