@@ -10,14 +10,10 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id('id_users');
-            $table->unsignedBigInteger('id_perusahaan')->index();
-            $table->unsignedBigInteger('id_role')->index();
-
-            $table->string('nama');
-            $table->string('username')->unique();
-            $table->string('email')->unique();
+            $table->string('nama', 150);
+            $table->string('username', 100)->unique();
+            $table->string('email', 150)->unique();
             $table->string('password');
-
             $table->rememberToken();
             $table->timestamps();
         });

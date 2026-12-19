@@ -6,7 +6,8 @@
 
         <title>{{ $title ?? config('app.name') }}</title>
 
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css', 'resources/js/jquery-4.1.0.min.js'])
+     
 
         @livewireStyles
     </head>
