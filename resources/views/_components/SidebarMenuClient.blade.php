@@ -1,10 +1,14 @@
-<div id="clientSidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/40 lg:hidden" aria-hidden="true"></div>
+{{-- Lapisan gelap di belakang sidebar saat dibuka di HP --}}
+<div id="clientSidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
 
+{{-- ============ SIDEBAR CLIENT (latar navy) ============ --}}
 <aside id="clientSidebar"
-    class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform duration-300 lg:static lg:z-auto lg:translate-x-0">
-    <div class="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
+    class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col bg-[#0b1b3a] transition-transform duration-300 lg:static lg:z-auto lg:translate-x-0">
+
+    {{-- Logo + label Client --}}
+    <div class="flex h-20 items-center gap-3 border-b border-white/10 px-6">
         <span
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-white shadow-sm shadow-orange-200">
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-white shadow-lg shadow-orange-500/30">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 aria-hidden="true">
                 <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" />
@@ -12,10 +16,10 @@
             </svg>
         </span>
         <a href="{{ route('administrator_client.home') }}"
-            class="text-xl font-extrabold tracking-[.18em] text-slate-900">VECTO<span
+            class="text-xl font-extrabold tracking-[.18em] text-white">VECTO<span
                 class="text-orange-500">.</span></a>
         <span
-            class="rounded-md bg-orange-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-orange-700">Client</span>
+            class="rounded-md bg-orange-500/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-orange-300">Client</span>
     </div>
 
     @php
@@ -61,9 +65,10 @@
         ];
     @endphp
 
+    {{-- Menu navigasi --}}
     <div class="px-4 pt-6">
-        <p class="px-3 text-[10px] font-bold uppercase tracking-[.16em] text-slate-400">Client workspace</p>
-        <nav class="mt-3 space-y-1" aria-label="Menu client">
+        <p class="px-3 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Client workspace</p>
+        <nav class="mt-3 space-y-1.5" aria-label="Menu client">
             @foreach ($clientMenu as $menu)
                 @php
                     $menuEnabled = $menu['route'] === 'administrator_client.home' || $clientServiceRunning;
@@ -71,10 +76,10 @@
                 @endphp
                 <a @if ($menuEnabled) href="{{ url($menu['url']) }}" @endif @class([
                     'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
-                    'bg-orange-50 font-semibold text-orange-700' => $menuActive,
-                    'font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900' =>
+                    'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/20' => $menuActive,
+                    'font-medium text-slate-300 hover:bg-white/10 hover:text-white' =>
                         $menuEnabled && !$menuActive,
-                    'cursor-not-allowed text-slate-300 opacity-60' => !$menuEnabled,
+                    'cursor-not-allowed text-slate-500 opacity-50' => !$menuEnabled,
                 ])
                     @if ($menuActive) aria-current="page" @endif
                     @if (!$menuEnabled) aria-disabled="true" tabindex="-1" @endif>
@@ -88,14 +93,15 @@
         </nav>
     </div>
 
+    {{-- Kartu info akses di bawah sidebar --}}
     <div class="mt-auto p-4">
-        <div class="rounded-2xl bg-slate-50 p-4">
-            <p class="text-[10px] font-bold uppercase tracking-[.14em] text-slate-400">Akses client</p>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <p class="text-[10px] font-bold uppercase tracking-[.14em] text-orange-400">Akses client</p>
             @if ($clientServiceRunning)
-                <p class="mt-2 text-xs leading-5 text-slate-600">Data pengguna dan role hanya menampilkan data
+                <p class="mt-2 text-xs leading-5 text-slate-300">Data pengguna dan role hanya menampilkan data
                     perusahaan Anda.</p>
             @else
-                <p class="mt-2 text-xs leading-5 text-amber-700">Menu selain Dashboard dikunci sampai layanan berjalan.
+                <p class="mt-2 text-xs leading-5 text-amber-300">Menu selain Dashboard dikunci sampai layanan berjalan.
                 </p>
             @endif
         </div>

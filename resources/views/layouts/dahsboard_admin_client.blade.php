@@ -13,7 +13,8 @@
     @livewireStyles
 </head>
 
-<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+{{-- Latar abu-abu lembut supaya kartu putih terlihat menonjol --}}
+<body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
     <div class="min-h-screen lg:flex">
         @include('_components.SidebarMenuClient')
 

@@ -1,18 +1,33 @@
 <x-layouts::dahsboard_admin_client title="Accounting | Client VECTO">
-    <section class="mb-8">
-        <p class="text-sm font-semibold text-orange-600">Client workspace</p>
-        <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Accounting</h1>
-        <p class="mt-2 text-sm text-slate-500">Ruang kerja akuntansi perusahaan Anda.</p>
-    </section>
 
-    <section class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-600">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                aria-hidden="true">
+    {{-- ============ HEADER HALAMAN ============ --}}
+    <section class="mb-8 flex items-center gap-4">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white shadow-lg shadow-orange-500/30">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h4" />
             </svg>
         </div>
-        <h2 class="mt-4 font-semibold text-slate-800">Accounting siap digunakan</h2>
-        <p class="mt-1 text-sm text-slate-500">Konten akuntansi akan ditambahkan nanti.</p>
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-orange-600">Client workspace</p>
+            <h1 class="text-2xl font-bold tracking-tight text-[#0b1b3a] sm:text-3xl">Accounting</h1>
+            <p class="mt-0.5 text-sm text-slate-500">Ruang kerja akuntansi perusahaan Anda.</p>
+        </div>
+    </section>
+
+    {{-- ============ KARTU KOSONG (konten menyusul) ============ --}}
+    <section class="relative overflow-hidden rounded-3xl bg-[#0b1b3a] px-6 py-16 text-center shadow-xl shadow-slate-900/10">
+        <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-orange-500/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+        <div class="relative">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/30">
+                <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+                    <path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h4" />
+                </svg>
+            </div>
+            <h2 class="mt-5 text-xl font-extrabold text-white">Accounting siap digunakan</h2>
+            <p class="mx-auto mt-2 max-w-md text-sm text-slate-300">Konten akuntansi akan ditambahkan nanti.</p>
+        </div>
     </section>
 </x-layouts::dahsboard_admin_client>
