@@ -1,12 +1,12 @@
 {{-- Lapisan gelap di belakang sidebar saat dibuka di HP --}}
-<div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+<div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/40 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
 
-{{-- ============ SIDEBAR (latar navy) ============ --}}
+{{-- ============ SIDEBAR (latar putih, teks gelap, aksen oranye) ============ --}}
 <aside id="dashboardSidebar"
-    class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col bg-[#0b1b3a] transition-transform duration-300 lg:static lg:z-auto lg:translate-x-0">
+    class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-orange-100 bg-white transition-transform duration-300 lg:static lg:z-auto lg:translate-x-0">
 
     {{-- Logo --}}
-    <div class="flex h-20 items-center gap-3 border-b border-white/10 px-6">
+    <div class="flex h-20 items-center gap-3 border-b border-orange-100 px-6">
         <span
             class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-white shadow-lg shadow-orange-500/30">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -16,21 +16,21 @@
             </svg>
         </span>
         <a href="{{ route('administrator_serve.home') }}"
-            class="text-xl font-extrabold tracking-[.18em] text-white">VECTO<span
+            class="text-xl font-extrabold tracking-[.18em] text-slate-900">VECTO<span
                 class="text-orange-500">.</span></a>
     </div>
 
     {{-- Menu navigasi --}}
     <div class="px-4 pt-6">
-        <p class="px-3 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Manajemen</p>
+        <p class="px-3 text-[10px] font-bold uppercase tracking-[.16em] text-orange-500">Manajemen</p>
         <nav class="mt-3 space-y-1.5" aria-label="Menu manajemen">
 
             {{-- Menu: Dashboard --}}
             <a href="{{ route('administrator_serve.home') }}" @class([
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
-                'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/20' => request()->routeIs(
+                'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/25' => request()->routeIs(
                     'administrator_serve.home'),
-                'font-medium text-slate-300 hover:bg-white/10 hover:text-white' => !request()->routeIs(
+                'font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-600' => !request()->routeIs(
                     'administrator_serve.home'),
             ])
                 @if (request()->routeIs('administrator_serve.home')) aria-current="page" @endif>
@@ -47,9 +47,9 @@
             {{-- Menu: Pengguna --}}
             <a href="{{ route('administrator_serve.users') }}" @class([
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
-                'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/20' => request()->routeIs(
+                'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/25' => request()->routeIs(
                     'administrator_serve.users'),
-                'font-medium text-slate-300 hover:bg-white/10 hover:text-white' => !request()->routeIs(
+                'font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-600' => !request()->routeIs(
                     'administrator_serve.users'),
             ])
                 @if (request()->routeIs('administrator_serve.users')) aria-current="page" @endif>
@@ -65,9 +65,9 @@
             {{-- Menu: Perusahaan --}}
             <a href="{{ route('administrator_serve.perusahaan') }}" @class([
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
-                'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/20' => request()->routeIs(
+                'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/25' => request()->routeIs(
                     'administrator_serve.perusahaan'),
-                'font-medium text-slate-300 hover:bg-white/10 hover:text-white' => !request()->routeIs(
+                'font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-600' => !request()->routeIs(
                     'administrator_serve.perusahaan'),
             ])
                 @if (request()->routeIs('administrator_serve.perusahaan')) aria-current="page" @endif>
@@ -82,9 +82,9 @@
             {{-- Menu: Role Control --}}
             <a href="{{ route('administrator_serve.role') }}" @class([
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
-                'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/20' => request()->routeIs(
+                'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/25' => request()->routeIs(
                     'administrator_serve.role'),
-                'font-medium text-slate-300 hover:bg-white/10 hover:text-white' => !request()->routeIs(
+                'font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-600' => !request()->routeIs(
                     'administrator_serve.role'),
             ])
                 @if (request()->routeIs('administrator_serve.role')) aria-current="page" @endif>
@@ -100,16 +100,16 @@
 
     {{-- Kartu paket di bagian bawah sidebar --}}
     <div class="mt-auto p-4">
-        <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+        <div class="rounded-2xl border border-orange-100 bg-orange-50/60 p-4">
             <div class="flex items-center gap-3">
                 <span
-                    class="flex h-9 w-9 items-center justify-center rounded-full bg-orange-500/20 text-xs font-bold text-orange-400">VA</span>
+                    class="flex h-9 w-9 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white">VA</span>
                 <div class="min-w-0">
-                    <p class="truncate text-xs font-semibold text-white">Paket Premium</p>
-                    <p class="mt-0.5 text-[11px] text-slate-400">Aktif · diperpanjang bulanan</p>
+                    <p class="truncate text-xs font-semibold text-slate-800">Paket Premium</p>
+                    <p class="mt-0.5 text-[11px] text-slate-500">Aktif · diperpanjang bulanan</p>
                 </div>
             </div>
-            <a href="#paket" class="mt-3 block text-xs font-semibold text-orange-400 transition hover:text-orange-300">Kelola
+            <a href="#paket" class="mt-3 block text-xs font-semibold text-orange-600 transition hover:text-orange-700">Kelola
                 paket <span aria-hidden="true">→</span></a>
         </div>
     </div>

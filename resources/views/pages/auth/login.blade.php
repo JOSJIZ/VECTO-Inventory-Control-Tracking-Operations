@@ -32,25 +32,21 @@
         }
     </style>
 
-    {{-- Latar navy dengan ombak oranye --}}
-    <main class="fixed inset-0 z-50 flex overflow-y-auto overflow-x-hidden bg-[#0b1b3a] p-5">
-
-        {{-- Cahaya oranye di pojok --}}
-        <div class="pointer-events-none fixed -right-24 -top-24 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl"
-            aria-hidden="true"></div>
+    {{-- Latar putih dengan ombak oranye --}}
+    <main class="fixed inset-0 z-50 flex overflow-y-auto overflow-x-hidden bg-white p-5">
 
         {{-- Background wave --}}
         <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
             <svg class="wave absolute bottom-0 left-0 h-1/2" style="animation-duration: 24s" viewBox="0 0 2880 400"
                 preserveAspectRatio="none">
-                <path fill="#f97316" fill-opacity=".12" d="M0 160C240 60 480 60 720 160s480 100 720 0v240H0Z" />
-                <path fill="#f97316" fill-opacity=".12" d="M0 160C240 60 480 60 720 160s480 100 720 0v240H0Z"
+                <path fill="#f97316" fill-opacity=".18" d="M0 160C240 60 480 60 720 160s480 100 720 0v240H0Z" />
+                <path fill="#f97316" fill-opacity=".18" d="M0 160C240 60 480 60 720 160s480 100 720 0v240H0Z"
                     transform="translate(1440)" />
             </svg>
             <svg class="wave absolute bottom-0 left-0 h-1/2" style="animation-duration: 17s" viewBox="0 0 2880 400"
                 preserveAspectRatio="none">
-                <path fill="#f97316" fill-opacity=".28" d="M0 250C240 340 480 340 720 250s480-90 720 0v150H0Z" />
-                <path fill="#f97316" fill-opacity=".28" d="M0 250C240 340 480 340 720 250s480-90 720 0v150H0Z"
+                <path fill="#f97316" fill-opacity=".35" d="M0 250C240 340 480 340 720 250s480-90 720 0v150H0Z" />
+                <path fill="#f97316" fill-opacity=".35" d="M0 250C240 340 480 340 720 250s480-90 720 0v150H0Z"
                     transform="translate(1440)" />
             </svg>
             <svg class="wave absolute bottom-0 left-0 h-1/2" style="animation-duration: 12s" viewBox="0 0 2880 400"
@@ -64,13 +60,13 @@
         <div class="relative m-auto grid w-full max-w-5xl items-center gap-12 md:grid-cols-2">
 
             {{-- Brand --}}
-            <section class="muncul text-center text-white md:text-left">
+            <section class="muncul text-center text-slate-900 md:text-left">
                 <p class="text-3xl font-bold tracking-widest">VECTO<span class="text-orange-500">.</span></p>
                 <h1
-                    class="mt-3 text-lg font-medium text-orange-400 md:mt-8 md:text-4xl md:font-semibold md:leading-tight md:text-white">
+                    class="mt-3 text-lg font-medium text-orange-600 md:mt-8 md:text-4xl md:font-semibold md:leading-tight md:text-slate-900">
                     Inventory Control &amp; <span class="md:text-orange-500">Tracking Operations</span>
                 </h1>
-                <p class="mt-4 hidden max-w-md text-slate-300 md:block">
+                <p class="mt-4 hidden max-w-md text-slate-600 md:block">
                     Layanan website untuk perusahaan yang ingin mengelola stok, melacak barang, dan menjalankan
                     operasional gudang dalam satu tempat.
                 </p>
@@ -78,7 +74,7 @@
 
             {{-- Form --}}
             <section
-                class="muncul mx-auto w-full max-w-sm rounded-3xl border border-white/10 bg-white p-8 shadow-2xl shadow-black/40"
+                class="muncul mx-auto w-full max-w-sm rounded-3xl border border-slate-100 bg-white p-8 shadow-2xl shadow-slate-900/10"
                 style="animation-delay: .15s">
                 <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/30">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
