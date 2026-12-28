@@ -80,8 +80,8 @@
 
     {{-- ============ INFORMASI LAYANAN ============ --}}
     <section class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div class="flex items-center gap-3 bg-[#0b1b3a] px-5 py-4 sm:px-6">
-            <span class="h-2.5 w-2.5 rounded-full bg-orange-500"></span>
+        <div class="flex items-center gap-3 bg-orange-500 px-5 py-4 sm:px-6">
+            <span class="h-2.5 w-2.5 rounded-full bg-white"></span>
             <h2 class="font-bold text-white">Informasi layanan</h2>
         </div>
         <dl class="grid gap-px bg-slate-100 sm:grid-cols-2">
