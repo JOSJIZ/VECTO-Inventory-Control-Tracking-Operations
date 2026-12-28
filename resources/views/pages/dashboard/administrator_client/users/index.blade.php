@@ -29,7 +29,7 @@
         </div>
         <div class="overflow-x-auto">
             <table class="w-full min-w-140 text-left text-sm">
-                <thead class="bg-[#0b1b3a] text-xs uppercase tracking-wide text-slate-300">
+                <thead class="bg-orange-500 text-xs uppercase tracking-wide text-white">
                     <tr>
                         <th class="px-5 py-3 font-semibold">Nama</th>
                         <th class="px-5 py-3 font-semibold">Username</th>

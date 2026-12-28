@@ -48,22 +48,19 @@
         }
     </style>
 
-    {{-- Latar navy dengan ombak oranye --}}
-    <main class="fixed inset-0 z-50 overflow-y-auto bg-[#0b1b3a] p-5">
-        <div class="pointer-events-none fixed -right-24 -top-24 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl"
-            aria-hidden="true"></div>
-
+    {{-- Latar putih dengan ombak oranye --}}
+    <main class="fixed inset-0 z-50 overflow-y-auto bg-white p-5">
         <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
             <svg class="wave absolute bottom-0 left-0 h-1/2" style="animation-duration:24s" viewBox="0 0 2880 400"
                 preserveAspectRatio="none">
-                <path fill="#f97316" fill-opacity=".12" d="M0 160C240 60 480 60 720 160s480 100 720 0v240H0Z" />
-                <path fill="#f97316" fill-opacity=".12" d="M0 160C240 60 480 60 720 160s480 100 720 0v240H0Z"
+                <path fill="#f97316" fill-opacity=".18" d="M0 160C240 60 480 60 720 160s480 100 720 0v240H0Z" />
+                <path fill="#f97316" fill-opacity=".18" d="M0 160C240 60 480 60 720 160s480 100 720 0v240H0Z"
                     transform="translate(1440)" />
             </svg>
             <svg class="wave absolute bottom-0 left-0 h-1/2" style="animation-duration:17s" viewBox="0 0 2880 400"
                 preserveAspectRatio="none">
-                <path fill="#f97316" fill-opacity=".28" d="M0 250C240 340 480 340 720 250s480-90 720 0v150H0Z" />
-                <path fill="#f97316" fill-opacity=".28" d="M0 250C240 340 480 340 720 250s480-90 720 0v150H0Z"
+                <path fill="#f97316" fill-opacity=".35" d="M0 250C240 340 480 340 720 250s480-90 720 0v150H0Z" />
+                <path fill="#f97316" fill-opacity=".35" d="M0 250C240 340 480 340 720 250s480-90 720 0v150H0Z"
                     transform="translate(1440)" />
             </svg>
             <svg class="wave absolute bottom-0 left-0 h-1/2" style="animation-duration:12s" viewBox="0 0 2880 400"
@@ -79,37 +76,37 @@
 
                 {{-- Panel kiri: brand + daftar langkah --}}
                 <aside class="hidden md:block">
-                    <p class="text-3xl font-bold tracking-widest text-white">VECTO<span
+                    <p class="text-3xl font-bold tracking-widest text-slate-900">VECTO<span
                             class="text-orange-500">.</span></p>
-                    <h1 class="mt-6 text-3xl font-semibold leading-tight text-white">Mulai kelola <span
+                    <h1 class="mt-6 text-3xl font-semibold leading-tight text-slate-900">Mulai kelola <span
                             class="text-orange-500">operasional</span> perusahaan.</h1>
-                    <p class="mt-4 text-sm leading-6 text-slate-300">Daftarkan perusahaan, pilih layanan, lalu buat akun
+                    <p class="mt-4 text-sm leading-6 text-slate-600">Daftarkan perusahaan, pilih layanan, lalu buat akun
                         administrator utama dalam tiga langkah.</p>
 
                     <ol class="mt-8 space-y-3">
-                        <li class="step-label flex items-center gap-3 text-sm font-semibold text-orange-400"
+                        <li class="step-label flex items-center gap-3 text-sm font-semibold text-orange-600"
                             data-step-label="1">
                             <span
                                 class="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-white">1</span>
                             Perusahaan
                         </li>
-                        <li class="step-label flex items-center gap-3 text-sm font-medium text-slate-500"
+                        <li class="step-label flex items-center gap-3 text-sm font-medium text-slate-400"
                             data-step-label="2">
                             <span
-                                class="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-400">2</span>
+                                class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 bg-white">2</span>
                             Pilih layanan
                         </li>
-                        <li class="step-label flex items-center gap-3 text-sm font-medium text-slate-500"
+                        <li class="step-label flex items-center gap-3 text-sm font-medium text-slate-400"
                             data-step-label="3">
                             <span
-                                class="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-400">3</span>
+                                class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 bg-white">3</span>
                             Akun pengguna
                         </li>
                     </ol>
                 </aside>
 
                 {{-- Kartu form --}}
-                <div class="muncul mx-auto w-full max-w-2xl rounded-3xl border border-white/10 bg-white p-6 shadow-2xl shadow-black/40 sm:p-8"
+                <div class="muncul mx-auto w-full max-w-2xl rounded-3xl border border-slate-100 bg-white p-6 shadow-2xl shadow-slate-900/10 sm:p-8"
                     style="animation-delay:.15s">
                     <div class="mb-6 flex items-center justify-between md:hidden">
                         <p class="text-xl font-bold tracking-widest text-[#0b1b3a]">VECTO<span
@@ -326,13 +323,13 @@
                     const active = labelStep === step;
                     const complete = labelStep < step;
 
-                    // Warna teks label disesuaikan dengan latar navy
+                    // Warna teks label untuk latar putih
                     $label.attr('class',
-                        `step-label flex items-center gap-3 text-sm ${active ? 'font-semibold text-orange-400' : complete ? 'font-semibold text-white' : 'font-medium text-slate-500'}`
+                        `step-label flex items-center gap-3 text-sm ${active ? 'font-semibold text-orange-600' : complete ? 'font-semibold text-slate-700' : 'font-medium text-slate-400'}`
                     );
                     $label.find('span').attr('class', active || complete ?
                         'flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-white' :
-                        'flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-400'
+                        'flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 bg-white'
                     );
                 });
 
