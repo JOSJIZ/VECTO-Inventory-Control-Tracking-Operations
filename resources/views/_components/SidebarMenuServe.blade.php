@@ -1,5 +1,6 @@
 {{-- Lapisan gelap di belakang sidebar saat dibuka di HP --}}
-<div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/40 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+<div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/40 backdrop-blur-sm lg:hidden" aria-hidden="true">
+</div>
 
 {{-- ============ SIDEBAR (latar putih, teks gelap, aksen oranye) ============ --}}
 <aside id="dashboardSidebar"
@@ -96,21 +97,5 @@
                 Role Control
             </a>
         </nav>
-    </div>
-
-    {{-- Kartu paket di bagian bawah sidebar --}}
-    <div class="mt-auto p-4">
-        <div class="rounded-2xl border border-orange-100 bg-orange-50/60 p-4">
-            <div class="flex items-center gap-3">
-                <span
-                    class="flex h-9 w-9 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white">VA</span>
-                <div class="min-w-0">
-                    <p class="truncate text-xs font-semibold text-slate-800">Paket Premium</p>
-                    <p class="mt-0.5 text-[11px] text-slate-500">Aktif · diperpanjang bulanan</p>
-                </div>
-            </div>
-            <a href="#paket" class="mt-3 block text-xs font-semibold text-orange-600 transition hover:text-orange-700">Kelola
-                paket <span aria-hidden="true">→</span></a>
-        </div>
     </div>
 </aside>

@@ -52,9 +52,14 @@ class Administrator_Client_Controller extends Controller
         ]);
     }
 
-    public function index_inventory()
+    public function in_index_inventory()
     {
-        return view('pages.dashboard.administrator_client.inventory.index');
+        return view('pages.dashboard.administrator_client.inventory.in_index');
+    }
+
+    public function out_index_inventory()
+    {
+        return view('pages.dashboard.administrator_client.inventory.out_index');
     }
 
     public function index_accounting()

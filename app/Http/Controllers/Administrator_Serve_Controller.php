@@ -29,11 +29,7 @@ class Administrator_Serve_Controller extends Controller
 
     public function index_perusahaan()
     {
-        return view('pages.dashboard.administrator_serve.perusahaan.index', [
-            'perusahaan' => Perusahaan::withCount('roles')
-                ->latest('created_at')
-                ->paginate(10),
-        ]);
+        return view('pages.dashboard.administrator_serve.perusahaan.index');
     }
 
     public function update_status_operasional(Request $request, Perusahaan $perusahaan): RedirectResponse
@@ -42,9 +38,7 @@ class Administrator_Serve_Controller extends Controller
             'status_operasional' => ['required', Rule::in(['dalam_proses', 'berjalan', 'ditangguhkan'])],
         ]);
 
-        $perusahaan->update([
-            'status_operasional' => $validated['status_operasional'],
-        ]);
+        $perusahaan->update($validated);
 
         return back()->with('status', 'Status layanan '.$perusahaan->nama_perusahaan.' berhasil diperbarui.');
     }
@@ -52,6 +46,7 @@ class Administrator_Serve_Controller extends Controller
     public function index_user()
     {
         return view('pages.dashboard.administrator_serve.users.index', [
+            'totalPengguna' => User::count(),
             'pengguna' => User::with([
                 'memberships.perusahaan:id_perusahaan,nama_perusahaan',
                 'memberships.role:id_role,nama_role',
@@ -59,5 +54,10 @@ class Administrator_Serve_Controller extends Controller
                 ->latest('created_at')
                 ->paginate(10),
         ]);
+    }
+
+    public function index_role()
+    {
+        return view('pages.dashboard.administrator_serve.role.index');
     }
 }

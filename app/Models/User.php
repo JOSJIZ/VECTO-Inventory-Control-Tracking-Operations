@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -36,5 +36,12 @@ class User extends Authenticatable
     public function memberships(): HasMany
     {
         return $this->hasMany(CompanyMemberRole::class, 'users_id', 'id_users');
+    }
+
+    public function isAdministratorLayanan(): bool
+    {
+        return $this->memberships()
+            ->whereHas('perusahaan', fn ($query) => $query->where('status_layanan', 'administrator'))
+            ->exists();
     }
 }

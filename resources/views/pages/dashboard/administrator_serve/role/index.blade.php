@@ -1,6 +1,4 @@
-<x-layouts::dahsboard_admin_serve title="Role Control | VECTO">
-
-    {{-- ============ HEADER HALAMAN ============ --}}
+<x-layouts::dashboard_admin_serve title="Role Control | VECTO">
     <section class="mb-8 flex items-center gap-4">
         <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white shadow-lg shadow-orange-500/30">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -14,7 +12,5 @@
             <p class="mt-0.5 text-sm text-slate-500">Kelola role, prioritas, dan perusahaan pemiliknya.</p>
         </div>
     </section>
-
-    {{-- Komponen Livewire (tabel dan modal ada di role-manager.blade.php) --}}
     <livewire:administrator-serve.role-manager />
-</x-layouts::dahsboard_admin_serve>
+</x-layouts::dashboard_admin_serve>

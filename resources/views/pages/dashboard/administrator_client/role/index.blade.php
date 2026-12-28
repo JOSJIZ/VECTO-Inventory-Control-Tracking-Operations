@@ -1,9 +1,11 @@
-<x-layouts::dahsboard_admin_client title="Role | Client VECTO">
+<x-layouts::dashboard_admin_client title="Role | Client VECTO">
 
     {{-- ============ HEADER HALAMAN ============ --}}
     <section class="mb-8 flex items-center gap-4">
-        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white shadow-lg shadow-orange-500/30">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <div
+            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white shadow-lg shadow-orange-500/30">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
                 <path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-3Z" />
                 <path d="m9 12 2 2 4-4" />
             </svg>
@@ -40,10 +42,12 @@
                     @forelse ($roles as $item)
                         <tr class="transition hover:bg-orange-50/50">
                             <td class="px-5 py-4">
-                                <span class="rounded-full bg-orange-100 px-2.5 py-1 text-xs font-semibold capitalize text-orange-700">{{ $item->nama_role }}</span>
+                                <span
+                                    class="rounded-full bg-orange-100 px-2.5 py-1 text-xs font-semibold capitalize text-orange-700">{{ $item->nama_role }}</span>
                             </td>
                             <td class="px-5 py-4">
-                                <span class="rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">{{ $item->level_prioritas }}</span>
+                                <span
+                                    class="rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">{{ $item->level_prioritas }}</span>
                             </td>
                             <td class="px-5 py-4 text-slate-600">{{ $item->memberships_count }}</td>
                             <td class="px-5 py-4 text-slate-600">{{ $item->deskripsi ?: '—' }}</td>
@@ -61,4 +65,4 @@
             <div class="border-t border-slate-100 bg-slate-50/60 px-5 py-4 sm:px-6">{{ $roles->links() }}</div>
         @endif
     </section>
-</x-layouts::dahsboard_admin_client>
+</x-layouts::dashboard_admin_client>

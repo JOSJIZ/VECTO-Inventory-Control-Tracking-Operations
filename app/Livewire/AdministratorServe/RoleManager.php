@@ -4,11 +4,7 @@ namespace App\Livewire\AdministratorServe;
 
 use App\Models\Perusahaan;
 use App\Models\Role;
-use App\Services\AdministratorServeAccess;
-use Illuminate\Contracts\View\View;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
-use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -18,21 +14,15 @@ class RoleManager extends Component
 
     public bool $showModal = false;
 
-    #[Locked]
     public ?int $roleId = null;
 
-    public int|string|null $perusahaanId = null;
+    public string|int $perusahaanId = '';
 
     public string $namaRole = '';
 
-    public int|string $levelPrioritas = 1;
+    public string|int $levelPrioritas = 1;
 
-    public ?string $deskripsi = null;
-
-    public function boot(AdministratorServeAccess $access): void
-    {
-        abort_unless(Auth::check() && $access->allows(Auth::id()), 403);
-    }
+    public string $deskripsi = '';
 
     public function createRole(): void
     {
@@ -40,99 +30,73 @@ class RoleManager extends Component
         $this->showModal = true;
     }
 
-    public function editRole(int $roleId): void
+    public function editRole(int $id): void
     {
-        $role = Role::findOrFail($roleId);
-
         $this->resetValidation();
+
+        $role = Role::query()->findOrFail($id);
+
         $this->roleId = $role->id_role;
         $this->perusahaanId = $role->perusahaan_id;
         $this->namaRole = $role->nama_role;
         $this->levelPrioritas = $role->level_prioritas;
-        $this->deskripsi = $role->deskripsi;
+        $this->deskripsi = $role->deskripsi ?? '';
         $this->showModal = true;
     }
 
     public function saveRole(): void
     {
         $validated = $this->validate([
-            'perusahaanId' => ['required', 'integer', 'exists:perusahaan,id_perusahaan'],
+            'perusahaanId' => ['required', 'integer', Rule::exists('perusahaan', 'id_perusahaan')],
             'namaRole' => [
-                'required',
-                'string',
-                'max:100',
-                Rule::unique('role', 'nama_role')
+                'required', 'string', 'max:100',
+                Rule::unique((new Role)->getTable(), 'nama_role')
                     ->where('perusahaan_id', $this->perusahaanId)
                     ->ignore($this->roleId, 'id_role'),
             ],
             'levelPrioritas' => ['required', 'integer', 'min:1'],
             'deskripsi' => ['nullable', 'string'],
-        ], [], [
-            'perusahaanId' => 'perusahaan',
-            'namaRole' => 'nama role',
-            'levelPrioritas' => 'prioritas',
-            'deskripsi' => 'deskripsi',
         ]);
 
+        $payload = [
+            'perusahaan_id' => $validated['perusahaanId'],
+            'nama_role' => $validated['namaRole'],
+            'level_prioritas' => $validated['levelPrioritas'],
+            'deskripsi' => $validated['deskripsi'] ?: null,
+        ];
+
         if ($this->roleId) {
-            $role = Role::withCount('memberships')->findOrFail($this->roleId);
-
-            if ($role->nama_role === 'administrator' && $validated['namaRole'] !== 'administrator') {
-                $this->addError('namaRole', 'Nama role administrator inti tidak dapat diubah.');
-
-                return;
-            }
-
-            if ($role->memberships_count > 0 && (int) $validated['perusahaanId'] !== (int) $role->perusahaan_id) {
-                $this->addError('perusahaanId', 'Perusahaan role tidak dapat dipindah karena masih digunakan pengguna.');
-
-                return;
-            }
-
-            $role->update([
-                'perusahaan_id' => $validated['perusahaanId'],
-                'nama_role' => $validated['namaRole'],
-                'level_prioritas' => $validated['levelPrioritas'],
-                'deskripsi' => $validated['deskripsi'],
-            ]);
-
+            Role::query()->findOrFail($this->roleId)->update($payload);
             session()->flash('status', 'Role berhasil diperbarui.');
         } else {
-            Role::create([
-                'perusahaan_id' => $validated['perusahaanId'],
-                'nama_role' => $validated['namaRole'],
-                'level_prioritas' => $validated['levelPrioritas'],
-                'deskripsi' => $validated['deskripsi'],
-            ]);
-
+            Role::query()->create($payload);
             session()->flash('status', 'Role berhasil ditambahkan.');
         }
 
-        $this->showModal = false;
-        $this->resetForm();
-        $this->resetPage();
+        $this->closeModal();
     }
 
-    public function deleteRole(int $roleId): void
+    public function deleteRole(int $id): void
     {
-        $role = Role::withCount('memberships')->findOrFail($roleId);
+        abort_unless(auth()->user()?->isAdministratorLayanan(), 403);
+        $this->resetValidation();
 
-        if ($role->nama_role === 'administrator') {
-            $this->addError('role', 'Role administrator inti tidak dapat dihapus.');
+        $role = Role::with('perusahaan')->findOrFail($id);
+
+        if (! $role->perusahaan?->bisaDibersihkan()) {
+            $this->addError('role', 'Perusahaan harus ditangguhkan dulu.');
 
             return;
         }
 
-        if ($role->memberships_count > 0) {
-            $this->addError('role', 'Role tidak dapat dihapus karena masih digunakan pengguna.');
+        if ($role->memberships()->exists()) {
+            $this->addError('role', 'Hapus dulu user yang memakai role ini.');
 
             return;
         }
 
         $role->delete();
         session()->flash('status', 'Role berhasil dihapus.');
-        $this->resetValidation();
-        $this->resetPage();
     }
 
     public function closeModal(): void
@@ -143,23 +107,19 @@ class RoleManager extends Component
 
     private function resetForm(): void
     {
-        $this->reset(['roleId', 'perusahaanId', 'namaRole', 'deskripsi']);
-        $this->levelPrioritas = 1;
         $this->resetValidation();
+        $this->reset(['roleId', 'perusahaanId', 'namaRole', 'levelPrioritas', 'deskripsi']);
     }
 
-    public function render(): View
+    public function render()
     {
         return view('livewire.administrator-serve.role-manager', [
-            'roles' => Role::with('perusahaan:id_perusahaan,nama_perusahaan')
+            'roles' => Role::query()
+                ->with('perusahaan')
                 ->withCount('memberships')
-                ->orderBy('perusahaan_id')
-                ->orderBy('level_prioritas')
+                ->latest('id_role')
                 ->paginate(10),
-            'perusahaanList' => Perusahaan::orderBy('nama_perusahaan')->get([
-                'id_perusahaan',
-                'nama_perusahaan',
-            ]),
+            'perusahaanList' => Perusahaan::query()->orderBy('nama_perusahaan')->get(),
         ]);
     }
 }
