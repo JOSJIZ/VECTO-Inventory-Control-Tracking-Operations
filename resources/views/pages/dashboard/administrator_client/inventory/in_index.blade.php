@@ -1,4 +1,4 @@
-<x-layouts::dahsboard_admin_client title="Inventory | Client VECTO">
+<x-layouts::dashboard_admin_client title="Inventory | Client VECTO">
 
     {{-- ============ HEADER HALAMAN ============ --}}
     <section class="mb-8 flex items-center gap-4">
@@ -30,4 +30,4 @@
             <p class="mx-auto mt-2 max-w-md text-sm text-slate-300">Konten inventaris akan ditambahkan nanti.</p>
         </div>
     </section>
-</x-layouts::dahsboard_admin_client>
+</x-layouts::dashboard_admin_client>

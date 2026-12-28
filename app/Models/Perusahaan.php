@@ -31,4 +31,10 @@ class Perusahaan extends Model
     {
         return $this->hasMany(CompanyMemberRole::class, 'perusahaan_id', 'id_perusahaan');
     }
+
+    public function bisaDibersihkan(): bool
+    {
+        return $this->status_operasional === 'ditangguhkan'
+            && $this->status_layanan !== 'administrator';
+    }
 }

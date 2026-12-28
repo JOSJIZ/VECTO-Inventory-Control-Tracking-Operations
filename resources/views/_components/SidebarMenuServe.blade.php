@@ -1,10 +1,6 @@
 {{-- Lapisan gelap di belakang sidebar saat dibuka di HP --}}
-<<<<<<< HEAD
-<div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden" aria-hidden="true">
+<div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/40 backdrop-blur-sm lg:hidden" aria-hidden="true">
 </div>
-=======
-<div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/40 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
->>>>>>> 7124d4e8e24c45f03d67b415d65c0b33f886bdb3
 
 {{-- ============ SIDEBAR (latar putih, teks gelap, aksen oranye) ============ --}}
 <aside id="dashboardSidebar"
@@ -21,12 +17,8 @@
             </svg>
         </span>
         <a href="{{ route('administrator_serve.home') }}"
-<<<<<<< HEAD
-            class="text-xl font-extrabold tracking-[.18em] text-white">VECTO<span class="text-orange-500">.</span></a>
-=======
             class="text-xl font-extrabold tracking-[.18em] text-slate-900">VECTO<span
                 class="text-orange-500">.</span></a>
->>>>>>> 7124d4e8e24c45f03d67b415d65c0b33f886bdb3
     </div>
 
     {{-- Menu navigasi --}}
@@ -105,26 +97,5 @@
                 Role Control
             </a>
         </nav>
-    </div>
-
-    {{-- Kartu paket di bagian bawah sidebar --}}
-    <div class="mt-auto p-4">
-        <div class="rounded-2xl border border-orange-100 bg-orange-50/60 p-4">
-            <div class="flex items-center gap-3">
-                <span
-                    class="flex h-9 w-9 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white">VA</span>
-                <div class="min-w-0">
-                    <p class="truncate text-xs font-semibold text-slate-800">Paket Premium</p>
-                    <p class="mt-0.5 text-[11px] text-slate-500">Aktif · diperpanjang bulanan</p>
-                </div>
-            </div>
-<<<<<<< HEAD
-            <a href="#paket"
-                class="mt-3 block text-xs font-semibold text-orange-400 transition hover:text-orange-300">Kelola
-=======
-            <a href="#paket" class="mt-3 block text-xs font-semibold text-orange-600 transition hover:text-orange-700">Kelola
->>>>>>> 7124d4e8e24c45f03d67b415d65c0b33f886bdb3
-                paket <span aria-hidden="true">→</span></a>
-        </div>
     </div>
 </aside>

@@ -1,4 +1,4 @@
-<x-layouts::dahsboard_admin_client title="Dashboard Client | VECTO">
+<x-layouts::dashboard_admin_client title="Dashboard Client | VECTO">
 
     {{-- ============ HEADER HALAMAN ============ --}}
     <section class="mb-8 flex items-center gap-4">
@@ -108,4 +108,4 @@
             </div>
         </dl>
     </section>
-</x-layouts::dahsboard_admin_client>
+</x-layouts::dashboard_admin_client>
