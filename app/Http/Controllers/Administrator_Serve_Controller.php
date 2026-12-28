@@ -52,6 +52,16 @@ class Administrator_Serve_Controller extends Controller
     public function index_user()
     {
         return view('pages.dashboard.administrator_serve.users.index', [
+            'totalPerusahaan' => Perusahaan::count(),
+            'totalPengguna' => User::count(),
+            'totalRole' => Role::count(),
+            'layananBerjalan' => Perusahaan::where('status_operasional', 'berjalan')->count(),
+            'layananDalamProses' => Perusahaan::where('status_operasional', 'dalam_proses')->count(),
+            'layananDitangguhkan' => Perusahaan::where('status_operasional', 'ditangguhkan')->count(),
+            'perusahaanTerbaru' => Perusahaan::withCount('roles')
+                ->latest('created_at')
+                ->take(5)
+                ->get(),
             'pengguna' => User::with([
                 'memberships.perusahaan:id_perusahaan,nama_perusahaan',
                 'memberships.role:id_role,nama_role',
@@ -59,5 +69,10 @@ class Administrator_Serve_Controller extends Controller
                 ->latest('created_at')
                 ->paginate(10),
         ]);
+    }
+
+    public function index_role()
+    {
+        return view('pages.dashboard.administrator_serve.role.index');
     }
 }

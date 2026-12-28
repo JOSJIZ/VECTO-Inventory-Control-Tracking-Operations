@@ -1,5 +1,6 @@
 {{-- Lapisan gelap di belakang sidebar saat dibuka di HP --}}
-<div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+<div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden" aria-hidden="true">
+</div>
 
 {{-- ============ SIDEBAR (latar navy) ============ --}}
 <aside id="dashboardSidebar"
@@ -16,8 +17,7 @@
             </svg>
         </span>
         <a href="{{ route('administrator_serve.home') }}"
-            class="text-xl font-extrabold tracking-[.18em] text-white">VECTO<span
-                class="text-orange-500">.</span></a>
+            class="text-xl font-extrabold tracking-[.18em] text-white">VECTO<span class="text-orange-500">.</span></a>
     </div>
 
     {{-- Menu navigasi --}}
@@ -109,7 +109,8 @@
                     <p class="mt-0.5 text-[11px] text-slate-400">Aktif · diperpanjang bulanan</p>
                 </div>
             </div>
-            <a href="#paket" class="mt-3 block text-xs font-semibold text-orange-400 transition hover:text-orange-300">Kelola
+            <a href="#paket"
+                class="mt-3 block text-xs font-semibold text-orange-400 transition hover:text-orange-300">Kelola
                 paket <span aria-hidden="true">→</span></a>
         </div>
     </div>

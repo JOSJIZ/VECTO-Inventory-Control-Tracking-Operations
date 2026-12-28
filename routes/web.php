@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\Administrator_Client_Controller;
 use App\Http\Controllers\Administrator_Serve_Controller;
-use App\Http\Controllers\Administrator_Serve_Controller_role;
 use App\Http\Controllers\AuthController;
 use App\Services\AdministratorClientAccess;
 use App\Services\AdministratorServeAccess;
@@ -37,7 +36,7 @@ Route::middleware(['auth', 'administrator.serve'])
         Route::get('/perusahaan', [Administrator_Serve_Controller::class, 'index_perusahaan'])->name('perusahaan');
         Route::patch('/perusahaan/{perusahaan}/status', [Administrator_Serve_Controller::class, 'update_status_operasional'])->name('perusahaan.status');
         Route::get('/users', [Administrator_Serve_Controller::class, 'index_user'])->name('users');
-        Route::get('/role', [Administrator_Serve_Controller_role::class, 'index_role'])->name('role');
+        Route::get('/role', [Administrator_Serve_Controller::class, 'index_role'])->name('role');
     });
 
 Route::middleware(['auth', 'administrator.client'])
@@ -48,6 +47,7 @@ Route::middleware(['auth', 'administrator.client'])
         Route::get('/perusahaan', [Administrator_Client_Controller::class, 'index_perusahaan'])->name('perusahaan');
         Route::get('/users', [Administrator_Client_Controller::class, 'index_user'])->name('users');
         Route::get('/role', [Administrator_Client_Controller::class, 'index_role'])->name('role');
-        Route::get('/inventory', [Administrator_Client_Controller::class, 'index_inventory'])->name('inventory');
+        Route::get('/inventory/in', [Administrator_Client_Controller::class, 'in_index_inventory'])->name('inventory.in');
+        Route::get('/inventory/out', [Administrator_Client_Controller::class, 'out_index_inventory'])->name('inventory.out');
         Route::get('/accounting', [Administrator_Client_Controller::class, 'index_accounting'])->name('accounting');
     });

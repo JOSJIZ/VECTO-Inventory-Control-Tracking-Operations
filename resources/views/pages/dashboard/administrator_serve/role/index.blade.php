@@ -14,7 +14,5 @@
             <p class="mt-0.5 text-sm text-slate-500">Kelola role, prioritas, dan perusahaan pemiliknya.</p>
         </div>
     </section>
-
-    {{-- Komponen Livewire (tabel dan modal ada di role-manager.blade.php) --}}
     <livewire:administrator-serve.role-manager />
 </x-layouts::dahsboard_admin_serve>

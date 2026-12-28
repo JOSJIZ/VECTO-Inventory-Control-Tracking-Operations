@@ -1,5 +1,6 @@
 {{-- Lapisan gelap di belakang sidebar saat dibuka di HP --}}
-<div id="clientSidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+<div id="clientSidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden"
+    aria-hidden="true"></div>
 
 {{-- ============ SIDEBAR CLIENT (latar navy) ============ --}}
 <aside id="clientSidebar"
@@ -16,8 +17,7 @@
             </svg>
         </span>
         <a href="{{ route('administrator_client.home') }}"
-            class="text-xl font-extrabold tracking-[.18em] text-white">VECTO<span
-                class="text-orange-500">.</span></a>
+            class="text-xl font-extrabold tracking-[.18em] text-white">VECTO<span class="text-orange-500">.</span></a>
         <span
             class="rounded-md bg-orange-500/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-orange-300">Client</span>
     </div>
@@ -52,9 +52,20 @@
             ],
             [
                 'route' => 'administrator_client.inventory',
-                'url' => '/administrator-client/inventory',
                 'label' => 'Inventory',
                 'icon' => 'm12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5',
+                'children' => [
+                    [
+                        'route' => 'administrator_client.inventory.in',
+                        'url' => '/administrator-client/inventory/in',
+                        'label' => 'In Inventory',
+                    ],
+                    [
+                        'route' => 'administrator_client.inventory.out',
+                        'url' => '/administrator-client/inventory/out',
+                        'label' => 'Out Inventory',
+                    ],
+                ],
             ],
             [
                 'route' => 'administrator_client.accounting',
@@ -72,23 +83,58 @@
             @foreach ($clientMenu as $menu)
                 @php
                     $menuEnabled = $menu['route'] === 'administrator_client.home' || $clientServiceRunning;
-                    $menuActive = request()->routeIs($menu['route']);
+                    $hasChildren = isset($menu['children']);
+                    $menuActive = request()->routeIs($menu['route'], $menu['route'] . '.*');
+                    $itemClass = [
+                        'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
+                        'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/20' => $menuActive,
+                        'font-medium text-slate-300 hover:bg-white/10 hover:text-white' => $menuEnabled && !$menuActive,
+                        'cursor-not-allowed text-slate-500 opacity-50' => !$menuEnabled,
+                    ];
                 @endphp
-                <a @if ($menuEnabled) href="{{ url($menu['url']) }}" @endif @class([
-                    'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
-                    'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/20' => $menuActive,
-                    'font-medium text-slate-300 hover:bg-white/10 hover:text-white' =>
-                        $menuEnabled && !$menuActive,
-                    'cursor-not-allowed text-slate-500 opacity-50' => !$menuEnabled,
-                ])
-                    @if ($menuActive) aria-current="page" @endif
-                    @if (!$menuEnabled) aria-disabled="true" tabindex="-1" @endif>
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                        aria-hidden="true">
-                        <path d="{{ $menu['icon'] }}" />
-                    </svg>
-                    {{ $menu['label'] }}
-                </a>
+
+                @if ($hasChildren && $menuEnabled)
+                    <details class="group" @if ($menuActive) open @endif>
+                        <summary @class([
+                            ...$itemClass,
+                            'cursor-pointer list-none [&::-webkit-details-marker]:hidden',
+                        ])>
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" aria-hidden="true">
+                                <path d="{{ $menu['icon'] }}" />
+                            </svg>
+                            {{ $menu['label'] }}
+                            <svg class="ml-auto h-4 w-4 transition group-open:rotate-180" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </summary>
+
+                        <div class="ml-5 mt-1 space-y-1 border-l border-white/10 pl-4">
+                            @foreach ($menu['children'] as $child)
+                                <a href="{{ url($child['url']) }}"
+                                    @class([
+                                        'block rounded-lg px-3 py-2 text-sm transition',
+                                        'bg-white/10 font-semibold text-orange-400' => request()->routeIs(
+                                            $child['route']),
+                                        'text-slate-400 hover:bg-white/10 hover:text-white' => !request()->routeIs(
+                                            $child['route']),
+                                    ])>{{ $child['label'] }}</a>
+                            @endforeach
+                        </div>
+                    </details>
+                @else
+                    <a @if ($menuEnabled && !$hasChildren) href="{{ url($menu['url']) }}" @endif
+                        @if ($menuActive) aria-current="page" @endif
+                        @if (!$menuEnabled) aria-disabled="true" tabindex="-1" @endif
+                        @class($itemClass)>
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            aria-hidden="true">
+                            <path d="{{ $menu['icon'] }}" />
+                        </svg>
+                        {{ $menu['label'] }}
+                    </a>
+                @endif
             @endforeach
         </nav>
     </div>
