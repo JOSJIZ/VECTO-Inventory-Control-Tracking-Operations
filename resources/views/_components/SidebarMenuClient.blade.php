@@ -1,13 +1,12 @@
 {{-- Lapisan gelap di belakang sidebar saat dibuka di HP --}}
-<div id="clientSidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden"
-    aria-hidden="true"></div>
+<div id="clientSidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-950/40 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
 
-{{-- ============ SIDEBAR CLIENT (latar navy) ============ --}}
+{{-- ============ SIDEBAR CLIENT (latar putih, teks gelap, aksen oranye) ============ --}}
 <aside id="clientSidebar"
-    class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col bg-[#0b1b3a] transition-transform duration-300 lg:static lg:z-auto lg:translate-x-0">
+    class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-orange-100 bg-white transition-transform duration-300 lg:static lg:z-auto lg:translate-x-0">
 
     {{-- Logo + label Client --}}
-    <div class="flex h-20 items-center gap-3 border-b border-white/10 px-6">
+    <div class="flex h-20 items-center gap-3 border-b border-orange-100 px-6">
         <span
             class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-white shadow-lg shadow-orange-500/30">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -17,9 +16,10 @@
             </svg>
         </span>
         <a href="{{ route('administrator_client.home') }}"
-            class="text-xl font-extrabold tracking-[.18em] text-white">VECTO<span class="text-orange-500">.</span></a>
+            class="text-xl font-extrabold tracking-[.18em] text-slate-900">VECTO<span
+                class="text-orange-500">.</span></a>
         <span
-            class="rounded-md bg-orange-500/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-orange-300">Client</span>
+            class="rounded-md bg-orange-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-orange-700">Client</span>
     </div>
 
     @php
@@ -52,20 +52,9 @@
             ],
             [
                 'route' => 'administrator_client.inventory',
+                'url' => '/administrator-client/inventory',
                 'label' => 'Inventory',
                 'icon' => 'm12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5',
-                'children' => [
-                    [
-                        'route' => 'administrator_client.inventory.in',
-                        'url' => '/administrator-client/inventory/in',
-                        'label' => 'In Inventory',
-                    ],
-                    [
-                        'route' => 'administrator_client.inventory.out',
-                        'url' => '/administrator-client/inventory/out',
-                        'label' => 'Out Inventory',
-                    ],
-                ],
             ],
             [
                 'route' => 'administrator_client.accounting',
@@ -78,76 +67,41 @@
 
     {{-- Menu navigasi --}}
     <div class="px-4 pt-6">
-        <p class="px-3 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Client workspace</p>
+        <p class="px-3 text-[10px] font-bold uppercase tracking-[.16em] text-orange-500">Client workspace</p>
         <nav class="mt-3 space-y-1.5" aria-label="Menu client">
             @foreach ($clientMenu as $menu)
                 @php
                     $menuEnabled = $menu['route'] === 'administrator_client.home' || $clientServiceRunning;
-                    $hasChildren = isset($menu['children']);
-                    $menuActive = request()->routeIs($menu['route'], $menu['route'] . '.*');
-                    $itemClass = [
-                        'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
-                        'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/20' => $menuActive,
-                        'font-medium text-slate-300 hover:bg-white/10 hover:text-white' => $menuEnabled && !$menuActive,
-                        'cursor-not-allowed text-slate-500 opacity-50' => !$menuEnabled,
-                    ];
+                    $menuActive = request()->routeIs($menu['route']);
                 @endphp
-
-                @if ($hasChildren && $menuEnabled)
-                    <details class="group" @if ($menuActive) open @endif>
-                        <summary @class([
-                            ...$itemClass,
-                            'cursor-pointer list-none [&::-webkit-details-marker]:hidden',
-                        ])>
-                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" aria-hidden="true">
-                                <path d="{{ $menu['icon'] }}" />
-                            </svg>
-                            {{ $menu['label'] }}
-                            <svg class="ml-auto h-4 w-4 transition group-open:rotate-180" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path d="m6 9 6 6 6-6" />
-                            </svg>
-                        </summary>
-
-                        <div class="ml-5 mt-1 space-y-1 border-l border-white/10 pl-4">
-                            @foreach ($menu['children'] as $child)
-                                <a href="{{ url($child['url']) }}"
-                                    @class([
-                                        'block rounded-lg px-3 py-2 text-sm transition',
-                                        'bg-white/10 font-semibold text-orange-400' => request()->routeIs(
-                                            $child['route']),
-                                        'text-slate-400 hover:bg-white/10 hover:text-white' => !request()->routeIs(
-                                            $child['route']),
-                                    ])>{{ $child['label'] }}</a>
-                            @endforeach
-                        </div>
-                    </details>
-                @else
-                    <a @if ($menuEnabled && !$hasChildren) href="{{ url($menu['url']) }}" @endif
-                        @if ($menuActive) aria-current="page" @endif
-                        @if (!$menuEnabled) aria-disabled="true" tabindex="-1" @endif
-                        @class($itemClass)>
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                            aria-hidden="true">
-                            <path d="{{ $menu['icon'] }}" />
-                        </svg>
-                        {{ $menu['label'] }}
-                    </a>
-                @endif
+                <a @if ($menuEnabled) href="{{ url($menu['url']) }}" @endif @class([
+                    'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
+                    'bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/25' => $menuActive,
+                    'font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-600' =>
+                        $menuEnabled && !$menuActive,
+                    'cursor-not-allowed text-slate-400 opacity-60' => !$menuEnabled,
+                ])
+                    @if ($menuActive) aria-current="page" @endif
+                    @if (!$menuEnabled) aria-disabled="true" tabindex="-1" @endif>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <path d="{{ $menu['icon'] }}" />
+                    </svg>
+                    {{ $menu['label'] }}
+                </a>
             @endforeach
         </nav>
     </div>
 
     {{-- Kartu info akses di bawah sidebar --}}
     <div class="mt-auto p-4">
-        <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <p class="text-[10px] font-bold uppercase tracking-[.14em] text-orange-400">Akses client</p>
+        <div class="rounded-2xl border border-orange-100 bg-orange-50/60 p-4">
+            <p class="text-[10px] font-bold uppercase tracking-[.14em] text-orange-600">Akses client</p>
             @if ($clientServiceRunning)
-                <p class="mt-2 text-xs leading-5 text-slate-300">Data pengguna dan role hanya menampilkan data
+                <p class="mt-2 text-xs leading-5 text-slate-600">Data pengguna dan role hanya menampilkan data
                     perusahaan Anda.</p>
             @else
-                <p class="mt-2 text-xs leading-5 text-amber-300">Menu selain Dashboard dikunci sampai layanan berjalan.
+                <p class="mt-2 text-xs leading-5 text-amber-700">Menu selain Dashboard dikunci sampai layanan berjalan.
                 </p>
             @endif
         </div>
